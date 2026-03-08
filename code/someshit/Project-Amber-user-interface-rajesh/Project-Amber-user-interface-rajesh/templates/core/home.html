@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Sunrise Society{% endblock %}
+
+{% block content %}
+<div class="landing card">
+    <h1>Sunrise Society</h1>
+    <p>Your housing society portal. View notices, FAQ, polls, meetings, documents, and more.</p>
+    <p><a href="{% url 'login' %}" class="btn">Login</a></p>
+</div>
+{% endblock %}

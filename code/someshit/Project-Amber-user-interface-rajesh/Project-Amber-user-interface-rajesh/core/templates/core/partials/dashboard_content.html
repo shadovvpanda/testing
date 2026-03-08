@@ -1,0 +1,44 @@
+{% load static %}
+<h1 class="text-xl font-bold text-base-900 dark:text-white mb-4">Dashboard</h1>
+{% include "notices/partials/notices.html" with notices=notices %}
+
+<!--Poll of the day: restore carousel index from sessionStorage so it survives navigation-->
+<div data-poll-carousel-url="{% url 'core:poll_carousel' %}">
+    <div id="poll-carousel"></div>
+    <script>
+      (function () {
+        var wrap = document.querySelector("[data-poll-carousel-url]");
+        if (!wrap) return;
+        var baseUrl = wrap.getAttribute("data-poll-carousel-url");
+        var index = sessionStorage.getItem("pollCarouselIndex") || "0";
+        if (typeof htmx !== "undefined") {
+          htmx.ajax("GET", baseUrl + "?index=" + index, { target: "#poll-carousel", swap: "innerHTML" });
+        }
+      })();
+    </script>
+</div>
+
+<div class="card">
+    <h2 class="text-xl font-bold text-base-900 dark:text-white mb-2">Quick links</h2>
+    <p class="text-sm text-base-600 dark:text-slate-400 mb-4">Access notices, meetings, FAQ, documents, and more.</p>
+    <div class="flex flex-wrap gap-3">
+        <a href="{% url 'notices:list' %}" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-primary/10 text-primary font-medium hover:bg-primary/20 transition-colors"
+            hx-get="{% url 'notices:list' %}" hx-target="#main-content" hx-swap="innerHTML" hx-push-url="true">
+            <span class="material-symbols-outlined text-lg">campaign</span>
+            Notices
+        </a>
+        <a href="{% url 'meetings:list' %}" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-primary/10 text-primary font-medium hover:bg-primary/20 transition-colors">
+            <span class="material-symbols-outlined text-lg">event</span>
+            Meetings
+        </a>
+        <a href="{% url 'faq:list' %}" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-primary/10 text-primary font-medium hover:bg-primary/20 transition-colors">
+            <span class="material-symbols-outlined text-lg">help_outline</span>
+            FAQ
+        </a>
+        <a href="{% url 'documents:list' %}" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-primary/10 text-primary font-medium hover:bg-primary/20 transition-colors"
+            hx-get="{% url 'documents:list' %}" hx-target="#main-content" hx-swap="innerHTML" hx-push-url="true">
+            <span class="material-symbols-outlined text-lg">folder</span>
+            Documents
+        </a>
+    </div>
+</div>

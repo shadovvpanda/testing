@@ -1,0 +1,11 @@
+<p class="muted">{{ message }}</p>
+{% if results %}
+<ul>
+    {% for r in results %}
+    <li class="card">
+        <strong>{{ r.source }}</strong>
+        <div>{{ r.text|linebreaks }}</div>
+    </li>
+    {% endfor %}
+</ul>
+{% endif %}

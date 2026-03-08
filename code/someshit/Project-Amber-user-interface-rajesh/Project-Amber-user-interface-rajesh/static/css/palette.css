@@ -1,0 +1,31 @@
+/**
+ * Shared color palette: same as admin (UNFOLD in config/settings.py).
+ * Used by main site Tailwind theme and base.css.
+ */
+:root {
+  /* Base (neutrals) - oklch hue 195-230 */
+  --color-base-50: oklch(0.98 0.005 195);
+  --color-base-100: oklch(0.96 0.01 195);
+  --color-base-200: oklch(0.92 0.02 200);
+  --color-base-300: oklch(0.85 0.03 210);
+  --color-base-400: oklch(0.65 0.05 225);
+  --color-base-500: oklch(0.55 0.06 228);
+  --color-base-600: oklch(0.45 0.07 230);
+  --color-base-700: oklch(0.38 0.075 230);
+  --color-base-800: oklch(0.33 0.08 230);
+  --color-base-900: oklch(0.28 0.08 230);
+  --color-base-950: oklch(0.22 0.07 230);
+
+  /* Primary (brand) - oklch green/gold hue 45-70 */
+  --color-primary-50: oklch(0.97 0.02 70);
+  --color-primary-100: oklch(0.93 0.05 65);
+  --color-primary-200: oklch(0.88 0.09 60);
+  --color-primary-300: oklch(0.82 0.12 58);
+  --color-primary-400: oklch(0.75 0.14 69);
+  --color-primary-500: oklch(0.68 0.17 55);
+  --color-primary-600: oklch(0.62 0.18 50);
+  --color-primary-700: oklch(0.55 0.16 48);
+  --color-primary-800: oklch(0.48 0.14 46);
+  --color-primary-900: oklch(0.42 0.12 45);
+  --color-primary-950: oklch(0.35 0.10 45);
+}

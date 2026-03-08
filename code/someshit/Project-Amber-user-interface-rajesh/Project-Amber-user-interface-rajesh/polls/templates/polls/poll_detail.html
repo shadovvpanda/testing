@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}{{ poll.title }} – Sunrise Society{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>{{ poll.title }}</h1>
+    <p class="muted">Closes {{ poll.end_at|date:"M d, Y H:i" }}</p>
+    {% if poll.description %}<p>{{ poll.description|linebreaks }}</p>{% endif %}
+
+    {% if poll.is_scheduled %}
+    <p>This poll opens on {{ poll.start_at|date:"M d, Y H:i" }}.</p>
+    {% elif user_voted %}
+    <h2>Results</h2>
+    {% include "polls/partials/poll_results.html" with poll=poll %}
+    <p class="muted">You voted for: {{ user_vote.text }}</p>
+    {% elif poll.is_active %}
+    <h2>Vote</h2>
+    <div id="poll-vote">
+        <form method="post" action="{% url 'polls:vote' poll.pk %}" hx-post="{% url 'polls:vote' poll.pk %}" hx-target="#poll-vote" hx-swap="outerHTML" hx-disabled-elt="button[type='submit']">
+            {% csrf_token %}
+            {% for option in poll.options.all %}
+            <label class="poll-option">
+                <input type="radio" name="option" value="{{ option.pk }}" required> {{ option.text }}
+            </label>
+            {% endfor %}
+            <button type="submit" class="btn">Submit vote</button>
+        </form>
+    </div>
+    {% else %}
+    <p>This poll has ended.</p>
+    <h2>Results</h2>
+    {% include "polls/partials/poll_results.html" with poll=poll %}
+    {% endif %}
+
+</div>
+<p><a href="{% url 'polls:list' %}">Back to polls</a></p>
+{% endblock %}

@@ -1,0 +1,39 @@
+<div class="bg-white dark:bg-slate-900 rounded-xl p-5 shadow-soft border border-slate-200 dark:border-slate-800">
+    <div class="flex items-center justify-between mb-4">
+        <h3 class="font-bold text-sm uppercase tracking-wider text-base-500">Community Notices</h3>
+        <span class="material-symbols-outlined text-primary text-xl">campaign</span>
+    </div>
+    <div class="space-y-4">
+        <div class="space-y-3">
+            {% for notice in notices %}
+            {% if notice.pinned %}
+            <a href="{% url 'notices:detail' notice.pk %}"
+                class="block bg-primary/10 dark:bg-primary/20 border-l-4 border-primary p-3 rounded-r-lg shadow-sm hover:bg-primary/15 dark:hover:bg-primary/25 transition-colors">
+                <div class="flex items-center gap-2 mb-1">
+                    <span class="material-symbols-outlined text-primary text-base fill-1">push_pin</span>
+                    <span class="text-[10px] font-bold text-primary uppercase tracking-wider">Pinned Notice</span>
+                </div>
+                <h4 class="text-base font-bold text-base-900 dark:text-white mb-1">{{ notice.title }}</h4>
+                <p class="text-sm text-base-600 dark:text-slate-400 leading-relaxed">{{ notice.body|truncatewords_html:30 }}</p>
+            </a>
+            {% else %}
+            <a href="{% url 'notices:detail' notice.pk %}"
+                class="flex gap-3 group border-b border-slate-100 dark:border-slate-800 pb-3 last:border-0 last:pb-0 hover:opacity-90 transition-opacity">
+                <div class="size-2 bg-slate-300 dark:bg-slate-700 rounded-full mt-2 shrink-0"></div>
+                <div>
+                    <h4 class="text-sm font-bold text-base-800 dark:text-slate-200 group-hover:text-primary transition-colors">{{ notice.title }}</h4>
+                    <p class="text-sm text-base-500 dark:text-slate-400 mt-0.5">{{ notice.body|truncatewords_html:30 }}</p>
+                </div>
+            </a>
+            {% endif %}
+            {% empty %}
+            <p class="text-base-500 dark:text-slate-400 text-sm">No notices yet.</p>
+            {% endfor %}
+        </div>
+    </div>
+    <a href="{% url 'notices:list' %}"
+        hx-get="{% url 'notices:list' %}" hx-target="#main-content" hx-swap="innerHTML" hx-push-url="true"
+        class="block text-center w-full mt-5 py-2.5 text-xs font-bold text-primary hover:bg-primary/5 rounded-lg border border-primary/10 transition-colors">
+        All Announcements
+    </a>
+</div>

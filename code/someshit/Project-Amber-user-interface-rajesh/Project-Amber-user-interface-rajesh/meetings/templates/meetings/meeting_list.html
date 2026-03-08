@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Meetings – Sunrise Society{% endblock %}
+
+{% block nav_meetings %}active{% endblock %}
+
+{% block content %}
+
+<div class="flex flex-wrap items-center justify-between gap-4 mb-4">
+    <h1 class="text-xl font-bold text-base-900 dark:text-white">Meetings</h1>
+    {% if user.is_staff %}
+    <a href="{% url 'meetings:create' %}" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-primary text-white text-sm font-semibold hover:bg-primary/90 transition-colors">
+        <span class="material-symbols-outlined text-lg">add</span>
+        New meeting
+    </a>
+    {% endif %}
+</div>
+
+<div id="meetings-content">
+    {% include "meetings/partials/meeting_list_fragment.html" %}
+</div>
+
+{% endblock %}

@@ -1,0 +1,133 @@
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&display=swap');
+
+body {
+    font-family: 'Archivo', system-ui, -apple-system, sans-serif;
+}
+
+/* Make text inputs visible in admin (Unfold can render them with low contrast) */
+#root input[type="text"],
+#root input[type="number"],
+#root input[type="email"],
+#root input[type="url"],
+#root input[type="password"],
+#root input:not([type]),
+#root textarea,
+#root select {
+    background-color: #fff !important;
+    border: 1px solid rgba(0, 0, 0, 0.2) !important;
+    color: #1a1a1a !important;
+}
+
+#root input::placeholder,
+#root textarea::placeholder {
+    color: rgba(0, 0, 0, 0.45);
+}
+
+/* Fallback if Unfold does not use #root */
+body input[type="text"],
+body input[type="number"],
+body input[type="email"],
+body input[type="url"],
+body input[type="password"],
+body input:not([type]),
+body textarea,
+body select {
+    background-color: #fff !important;
+    border: 1px solid rgba(0, 0, 0, 0.2) !important;
+    color: #1a1a1a !important;
+}
+
+/* Changelist search: single search box (wrapper = the box, input borderless inside) */
+#changelist-search > div {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.375rem 0.75rem;
+    border: 1px solid rgba(0, 0, 0, 0.18);
+    border-radius: 8px;
+    background-color: #fff;
+    min-height: 40px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+#changelist-search > div:focus-within {
+    border-color: rgba(0, 0, 0, 0.35);
+    box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.06);
+}
+/* Input: no border, transparent, fills space – avoids double border */
+#changelist-search input[type="text"],
+#changelist-search input[name="q"] {
+    flex: 1;
+    min-width: 0;
+    padding: 0.25rem 0;
+    border: none !important;
+    background: transparent !important;
+    color: #1a1a1a !important;
+    box-shadow: none !important;
+}
+#changelist-search input[type="text"]:focus,
+#changelist-search input[name="q"]:focus {
+    outline: none;
+}
+#changelist-search #searchbar-submit {
+    flex-shrink: 0;
+    padding: 0.25rem;
+    border: none;
+    background: transparent;
+    color: rgba(0, 0, 0, 0.5);
+    border-radius: 4px;
+}
+#changelist-search #searchbar-submit:hover {
+    color: rgba(0, 0, 0, 0.8);
+    background: rgba(0, 0, 0, 0.06);
+}
+/* Dark mode (Unfold) */
+.dark #changelist-search > div,
+html.dark #changelist-search > div {
+    border-color: rgba(255, 255, 255, 0.2);
+    background-color: rgb(30, 41, 59);
+}
+.dark #changelist-search > div:focus-within,
+html.dark #changelist-search > div:focus-within {
+    border-color: rgba(255, 255, 255, 0.35);
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.1);
+}
+.dark #changelist-search input[type="text"],
+.dark #changelist-search input[name="q"],
+html.dark #changelist-search input[type="text"],
+html.dark #changelist-search input[name="q"] {
+    color: #e2e8f0 !important;
+}
+.dark #changelist-search input::placeholder,
+html.dark #changelist-search input::placeholder {
+    color: rgba(255, 255, 255, 0.4);
+}
+.dark #changelist-search #searchbar-submit,
+html.dark #changelist-search #searchbar-submit {
+    color: rgba(255, 255, 255, 0.6);
+}
+.dark #changelist-search #searchbar-submit:hover,
+html.dark #changelist-search #searchbar-submit:hover {
+    color: rgba(255, 255, 255, 0.9);
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/* Hide Django admin timezone note (e.g. "You are 5.5 hours ahead of server time") */
+.timezonewarning,
+[class*="timezonewarning"] {
+    display: none !important;
+}
+
+/* File/Image upload in admin: single border (wrapper only), no clipping */
+#content-main form input[type="file"] {
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    padding: 0.5rem 0.75rem;
+}
+/* Wrappers with overflow-hidden that contain file input – prevent left border clip */
+#content-main form [class*="field-image"] [class*="overflow-hidden"],
+#content-main form [class*="overflow-hidden"]:has(input[type="file"]) {
+    overflow: visible !important;
+    padding: 0.375rem 0.75rem;
+}

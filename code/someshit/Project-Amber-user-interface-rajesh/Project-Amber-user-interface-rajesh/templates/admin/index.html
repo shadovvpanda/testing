@@ -1,0 +1,101 @@
+{% extends "admin/base.html" %}
+{% load i18n %}
+
+{% block title %}
+{% if subtitle %}{{ subtitle }} | {% endif %}{{ title }} | {{ site_title|default:_('Django site admin') }}
+{% endblock %}
+
+{% block branding %}
+{% include "unfold/helpers/site_branding.html" %}
+{% endblock %}
+
+{% block content %}
+<div style="max-width: 1200px;">
+  <h1 style="margin-bottom: 1.5rem;">{% trans "Dashboard" %}</h1>
+
+  <section style="margin-bottom: 2rem; padding: 1.25rem; background: var(--color-base-50, #f8fafc); border-radius: 8px; border: 1px solid var(--color-base-200, #e2e8f0);">
+    <h2 style="margin: 0 0 1rem 0; font-size: 1.125rem;">{% trans "Draft / Needs review" %}</h2>
+    <p style="margin: 0 0 1rem 0; color: var(--color-base-600, #475569);">
+      {% blocktrans count draft_notices_count=draft_notices_count %}{{ draft_notices_count }} draft notice{% plural %}{{ draft_notices_count }} draft notices{% endblocktrans %},
+      {% blocktrans count draft_meetings_count=draft_meetings_count %}{{ draft_meetings_count }} draft meeting{% plural %}{{ draft_meetings_count }} draft meetings{% endblocktrans %}.
+    </p>
+    <p style="margin: 0 0 0.75rem 0;">
+      <a href="{{ draft_notices_changelist_url }}" style="margin-right: 1rem;">{% trans "View draft notices" %}</a>
+      <a href="{{ draft_meetings_changelist_url }}">{% trans "View draft meetings" %}</a>
+    </p>
+    {% if draft_notices or draft_meetings %}
+    <table style="width: 100%; border-collapse: collapse; font-size: 0.875rem;">
+      <thead>
+        <tr style="text-align: left; border-bottom: 1px solid var(--color-base-200, #e2e8f0);">
+          <th style="padding: 0.5rem 0;">{% trans "Type" %}</th>
+          <th style="padding: 0.5rem 0;">{% trans "Title" %}</th>
+          <th style="padding: 0.5rem 0;">{% trans "Action" %}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for notice in draft_notices %}
+        <tr style="border-bottom: 1px solid var(--color-base-100, #f1f5f9);">
+          <td style="padding: 0.5rem 0;">{% trans "Notice" %}</td>
+          <td style="padding: 0.5rem 0;">{{ notice.title }}</td>
+          <td style="padding: 0.5rem 0;"><a href="{% url 'admin:notices_notice_change' notice.pk %}">{% trans "Edit" %}</a></td>
+        </tr>
+        {% endfor %}
+        {% for meeting in draft_meetings %}
+        <tr style="border-bottom: 1px solid var(--color-base-100, #f1f5f9);">
+          <td style="padding: 0.5rem 0;">{% trans "Meeting" %}</td>
+          <td style="padding: 0.5rem 0;">{{ meeting.title }}</td>
+          <td style="padding: 0.5rem 0;"><a href="{% url 'admin:meetings_meeting_change' meeting.pk %}">{% trans "Edit" %}</a></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% endif %}
+  </section>
+
+  <section style="margin-bottom: 2rem; padding: 1.25rem; background: var(--color-base-50, #f8fafc); border-radius: 8px; border: 1px solid var(--color-base-200, #e2e8f0);">
+    <h2 style="margin: 0 0 1rem 0; font-size: 1.125rem;">{% trans "Questions from members" %}</h2>
+    <p style="margin: 0 0 1rem 0; color: var(--color-base-600, #475569);">
+      {% blocktrans count pending_questions_count=pending_questions_count %}{{ pending_questions_count }} question pending review{% plural %}{{ pending_questions_count }} questions pending review{% endblocktrans %}.
+    </p>
+    <p style="margin: 0 0 0.75rem 0;">
+      <a href="{{ pending_questions_changelist_url }}">{% trans "View all pending questions" %}</a>
+    </p>
+    {% if pending_questions %}
+    <table style="width: 100%; border-collapse: collapse; font-size: 0.875rem;">
+      <thead>
+        <tr style="text-align: left; border-bottom: 1px solid var(--color-base-200, #e2e8f0);">
+          <th style="padding: 0.5rem 0;">{% trans "Question" %}</th>
+          <th style="padding: 0.5rem 0;">{% trans "Author" %}</th>
+          <th style="padding: 0.5rem 0;">{% trans "Date" %}</th>
+          <th style="padding: 0.5rem 0;">{% trans "Action" %}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for q in pending_questions %}
+        <tr style="border-bottom: 1px solid var(--color-base-100, #f1f5f9);">
+          <td style="padding: 0.5rem 0;">{{ q.question|truncatewords:15 }}</td>
+          <td style="padding: 0.5rem 0;">{{ q.author.get_username|default:"—" }}</td>
+          <td style="padding: 0.5rem 0;">{{ q.created_at|date:"M d, Y" }}</td>
+          <td style="padding: 0.5rem 0;"><a href="{% url 'admin:questions_memberquestion_change' q.pk %}">{% trans "Review" %}</a></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% endif %}
+  </section>
+
+  <section style="margin-bottom: 2rem; padding: 1.25rem; background: var(--color-base-50, #f8fafc); border-radius: 8px; border: 1px solid var(--color-base-200, #e2e8f0);">
+    <h2 style="margin: 0 0 1rem 0; font-size: 1.125rem;">{% trans "Quick links" %}</h2>
+    <p style="margin: 0; display: flex; flex-wrap: wrap; gap: 0.75rem;">
+      <a href="{% url 'admin:notices_notice_changelist' %}">{% trans "Notices" %}</a>
+      <a href="{% url 'admin:faq_faq_changelist' %}">{% trans "FAQ" %}</a>
+      <a href="{% url 'admin:questions_memberquestion_changelist' %}">{% trans "Member questions" %}</a>
+      <a href="{% url 'admin:meetings_meeting_changelist' %}">{% trans "Meetings" %}</a>
+      <a href="{% url 'admin:documents_document_changelist' %}">{% trans "Documents" %}</a>
+      <a href="{% url 'admin:polls_poll_changelist' %}">{% trans "Polls" %}</a>
+      <a href="{% url 'admin:forum_thread_changelist' %}">{% trans "Forum threads" %}</a>
+      <a href="{% url 'admin:auth_user_changelist' %}">{% trans "Users" %}</a>
+    </p>
+  </section>
+</div>
+{% endblock %}

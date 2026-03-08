@@ -1,0 +1,11 @@
+<h1 class="text-xl font-bold text-base-900 dark:text-white mb-4">Notices</h1>
+{% for notice in notices %}
+<div class="card">
+    {% if notice.pinned %}<span class="badge">Pinned</span>{% endif %}
+    <h2><a href="{% url 'notices:detail' notice.pk %}">{{ notice.title }}</a></h2>
+    <p class="muted">{{ notice.created_at|date:"M d, Y" }}{% if notice.author %} · {{ notice.author.get_username }}{% endif %}</p>
+    <div>{{ notice.body|truncatewords_html:30|safe }}</div>
+</div>
+{% empty %}
+<p>No notices yet.</p>
+{% endfor %}

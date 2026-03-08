@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block title %}{{ topic.name }} – Forum{% endblock %}
+
+{% block content %}
+<h1>{{ topic.name }}</h1>
+<p><a href="{% url 'forum:topic_list' %}">Back to topics</a></p>
+{% for thread in threads %}
+<div class="card">
+    {% if thread.pinned %}<span class="badge">Pinned</span>{% endif %}
+    {% if thread.locked %}<span class="badge">Locked</span>{% endif %}
+    <h2><a href="{% url 'forum:thread_detail' topic.slug thread.pk %}">{{ thread.title }}</a></h2>
+    <p class="muted">{{ thread.created_at|date:"M d, Y" }} · {{ thread.author.get_username }} · {{ thread.reply_count }} reply{{ thread.reply_count|pluralize }}</p>
+</div>
+{% empty %}
+<p>No threads yet.</p>
+{% endfor %}
+{% endblock %}

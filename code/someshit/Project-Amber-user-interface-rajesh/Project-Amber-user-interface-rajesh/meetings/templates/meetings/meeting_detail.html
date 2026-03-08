@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}{{ meeting.title }} – Sunrise Society{% endblock %}
+
+{% block nav_meetings %}active{% endblock %}
+
+{% block content %}
+<div class="bg-white dark:bg-slate-900 rounded-xl p-6 shadow-soft border border-slate-200 dark:border-slate-800">
+    {% if meeting.category %}<span class="bg-primary/10 text-primary text-[10px] font-bold uppercase tracking-wider px-2 py-1 rounded mb-2 inline-block">{{ meeting.get_category_display }}</span>{% endif %}
+    <h1 class="text-xl font-bold text-base-900 dark:text-white mb-2">{{ meeting.title }}</h1>
+    <p class="text-sm text-base-500 dark:text-base-400 mb-4">{{ meeting.scheduled_at|date:"M d, Y" }}{% if meeting.end_at %} {{ meeting.scheduled_at|time:"g:i A" }} – {{ meeting.end_at|time:"g:i A" }}{% else %} {{ meeting.scheduled_at|time:"g:i A" }}{% endif %}{% if meeting.location %} · {{ meeting.location }}{% endif %}</p>
+    {% if meeting.description %}<div class="text-base-600 dark:text-slate-400 leading-relaxed">{{ meeting.description|linebreaks }}</div>{% endif %}
+    {% if user.is_staff %}
+    <div class="mt-6 pt-4 border-t border-slate-200 dark:border-slate-700 flex flex-wrap gap-3">
+        <a href="{% url 'meetings:note_upload' meeting.pk %}" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-primary text-white text-sm font-semibold hover:bg-primary/90 transition-colors">
+            <span class="material-symbols-outlined text-lg">upload_file</span>
+            Upload notes
+        </a>
+        <a href="{% url 'meetings:edit' meeting.pk %}" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-slate-200 dark:border-slate-700 text-base-700 dark:text-slate-300 text-sm font-semibold hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+            <span class="material-symbols-outlined text-lg">edit</span>
+            Edit meeting
+        </a>
+        <a href="{% url 'meetings:delete' meeting.pk %}" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-red-200 dark:border-red-900/50 text-red-700 dark:text-red-400 text-sm font-semibold hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors">
+            <span class="material-symbols-outlined text-lg">delete</span>
+            Delete meeting
+        </a>
+    </div>
+    {% endif %}
+</div>
+
+<h2 class="font-bold text-sm uppercase tracking-wider text-slate-500 dark:text-slate-400 mt-8 mb-4">Meeting notes</h2>
+{% if notes %}
+<ul class="space-y-4">
+    {% for note in notes %}
+    <li class="bg-white dark:bg-slate-900 rounded-xl p-4 shadow-soft border border-slate-200 dark:border-slate-800">
+        <a href="{% url 'meetings:note_download' meeting.pk note.pk %}" class="font-semibold text-primary hover:underline">{{ note.title or note.file.name }}</a>
+        {% if note.description %}<p class="text-sm text-base-600 dark:text-slate-400 mt-1">{{ note.description }}</p>{% endif %}
+        <p class="text-xs text-base-500 dark:text-base-400 mt-2">Uploaded {{ note.uploaded_at|date:"M d, Y" }}{% if note.uploaded_by %} by {{ note.uploaded_by.get_username }}{% endif %}</p>
+    </li>
+    {% endfor %}
+</ul>
+{% else %}
+<p class="text-base-600 dark:text-base-400">No meeting notes uploaded yet.</p>
+{% endif %}
+
+<p class="mt-6"><a href="{% url 'meetings:list' %}" class="text-primary hover:underline font-medium">← Back to meetings</a></p>
+{% endblock %}

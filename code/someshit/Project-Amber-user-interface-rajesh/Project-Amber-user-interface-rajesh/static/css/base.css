@@ -1,0 +1,434 @@
+:root {
+    /* Semantic (uses palette.css: same as admin UNFOLD) */
+    --bg: var(--color-base-50);
+    --surface: var(--color-base-50);
+    --text: var(--color-base-900);
+    --muted: var(--color-base-500);
+    --border: var(--color-base-200);
+    --primary: var(--color-primary-500);
+    --primary-hover: var(--color-primary-600);
+    --accent: var(--color-primary-600);
+    --accent-hover: var(--color-primary-700);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Archivo', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+}
+
+/* ---- Legacy app layout (header + sidebar + main). Not used by current dashboard; layout is in base.html grid + Tailwind. ---- */
+.app-layout {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.site-header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0.75rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+}
+
+.header-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-weight: 700;
+    color: var(--text);
+    text-decoration: none;
+}
+
+.header-brand:hover {
+    color: var(--primary);
+}
+
+.header-logo {
+    display: flex;
+    align-items: center;
+    color: var(--primary);
+}
+
+.header-title {
+    font-size: 1.125rem;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.header-icon-link {
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+.header-icon-link:hover {
+    color: var(--primary);
+}
+
+.header-icon {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.header-icon-dot {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    width: 8px;
+    height: 8px;
+    background: #dc2626;
+    border-radius: 50%;
+    border: 2px solid var(--surface);
+}
+
+.header-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--muted);
+    color: var(--surface);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.header-logout-form {
+    display: inline;
+    margin: 0;
+}
+
+.header-logout-form .btn-link,
+.header-logout {
+    background: none;
+    border: none;
+    padding: 0.25rem 0.5rem;
+    font: inherit;
+    color: var(--primary);
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 0.875rem;
+}
+
+.header-logout-form .btn-link:hover,
+.header-logout:hover {
+    text-decoration: underline;
+}
+
+/* ---- App body: two columns, sidebar as floating island ---- */
+.app-body {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+    padding: 1rem;
+    gap: 1.5rem;
+    align-items: flex-start;
+}
+
+.sidebar {
+    width: 260px;
+    flex-shrink: 0;
+    background: var(--surface);
+    padding: 1.25rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    margin: 0;
+}
+
+.sidebar-welcome-text {
+    margin: 0;
+    font-weight: 600;
+    font-size: 1rem;
+    color: var(--text);
+}
+
+.sidebar-welcome-address {
+    margin: 0.25rem 0 0;
+    font-size: 0.875rem;
+    color: var(--muted);
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.6rem 0.75rem;
+    border-radius: 8px;
+    color: var(--muted);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.sidebar-link:hover {
+    background: var(--color-primary-50);
+    color: var(--text);
+}
+
+.sidebar-link.active {
+    background: var(--color-primary-100);
+    color: var(--color-primary-900);
+}
+
+.sidebar-link-icon {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.sidebar-more {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding-top: 0.5rem;
+    border-top: 1px solid var(--border);
+}
+
+.sidebar-more a {
+    font-size: 0.875rem;
+    color: var(--primary);
+    text-decoration: none;
+    padding: 0.25rem 0;
+}
+
+.sidebar-more a:hover {
+    text-decoration: underline;
+}
+
+.sidebar-progress {
+    margin-top: auto;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+}
+
+.sidebar-progress-title {
+    margin: 0 0 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #166534;
+}
+
+.sidebar-progress-bar-wrap {
+    height: 8px;
+    background: rgba(22, 101, 52, 0.2);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 0.25rem;
+}
+
+.sidebar-progress-bar {
+    height: 100%;
+    background: #22c55e;
+    border-radius: 4px;
+    transition: width 0.2s ease;
+}
+
+.sidebar-progress-value {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #166534;
+}
+
+.main {
+    flex: 1;
+    min-width: 0;
+    background: var(--surface);
+    padding: 1.5rem 2rem;
+    overflow: auto;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* When no sidebar (logged out), center main */
+body:not(:has(.app-body)) .main {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Legacy nav (kept for any partials that reference it) */
+.nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.nav-brand {
+    font-weight: 700;
+    color: var(--text);
+    text-decoration: none;
+}
+
+.nav-links {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+
+.nav-links a {
+    color: var(--primary);
+    text-decoration: none;
+}
+
+.nav-links a:hover {
+    text-decoration: underline;
+}
+
+.nav-logout-form {
+    display: inline;
+    margin: 0;
+}
+
+.nav-logout-form .btn-link {
+    background: none;
+    border: none;
+    padding: 0;
+    font: inherit;
+    color: var(--primary);
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.nav-logout-form .btn-link:hover {
+    text-decoration: underline;
+}
+
+.nav-user {
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.messages {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1rem 0;
+}
+
+.message {
+    padding: 0.75rem 1rem;
+    border-radius: 4px;
+    margin-bottom: 0.5rem;
+}
+
+.message-success {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.message-error {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.message-info {
+    background: #dbeafe;
+    color: #1e40af;
+}
+
+.btn {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 1rem;
+}
+
+.btn:hover {
+    background: var(--accent-hover);
+}
+
+.btn-secondary {
+    background: var(--muted);
+}
+
+.btn-secondary:hover {
+    background: #555;
+}
+
+.card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.form-group {
+    margin-bottom: 1rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.25rem;
+    font-weight: 500;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    max-width: 400px;
+    padding: 0.5rem;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+}
+
+.form-group textarea {
+    min-height: 100px;
+}
+
+.badge {
+    display: inline-block;
+    padding: 0.2rem 0.5rem;
+    font-size: 0.75rem;
+    background: var(--accent);
+    color: #fff;
+    border-radius: 4px;
+    margin-right: 0.5rem;
+}
+
+.error {
+    color: #b91c1c;
+    font-size: 0.9rem;
+}
+
+.poll-option {
+    display: block;
+    margin: 0.5rem 0;
+}
+
+.poll-results {
+    list-style: none;
+    padding: 0;
+}

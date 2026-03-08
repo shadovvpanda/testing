@@ -1,0 +1,12 @@
+<li class="card {% if not notification.read %}unread{% endif %}">
+    <h3>{{ notification.title }}</h3>
+    {% if notification.message %}<p>{{ notification.message }}</p>{% endif %}
+    <p class="muted">{{ notification.created_at|date:"M d, Y H:i" }}</p>
+    {% if notification.link %}<a href="{{ notification.link }}">View</a>{% endif %}
+    {% if not notification.read %}
+    <form method="post" action="{% url 'notifications:mark_read' notification.pk %}" hx-post="{% url 'notifications:mark_read' notification.pk %}" hx-target="closest li" hx-swap="outerHTML">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-secondary">Mark read</button>
+    </form>
+    {% endif %}
+</li>

@@ -1,0 +1,11 @@
+{% with total=poll.votes.count %}
+<ul class="poll-results">
+    {% for option in poll.options.all %}
+    <li>
+        {{ option.text }}: {{ option.vote_count }} vote{{ option.vote_count|pluralize }}
+        {% if total %}({% widthratio option.vote_count total 100 %}%){% endif %}
+    </li>
+    {% endfor %}
+</ul>
+<p class="muted">Total votes: {{ total }}</p>
+{% endwith %}

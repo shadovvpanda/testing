@@ -1,0 +1,4 @@
+<li class="reply-item card" id="reply-{{ reply.pk }}">
+    <p><strong>{{ reply.author.get_username }}</strong> · {{ reply.created_at|date:"M d, Y H:i" }}</p>
+    <div>{{ reply.body|linebreaks }}</div>
+</li>

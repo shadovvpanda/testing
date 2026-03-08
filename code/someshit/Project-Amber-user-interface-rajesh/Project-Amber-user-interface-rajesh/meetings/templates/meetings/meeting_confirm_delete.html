@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}Delete meeting – Building Management{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>Delete meeting</h1>
+    <p>Are you sure you want to delete "{{ meeting.title }}"?</p>
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn">Delete</button>
+        <a href="{% url 'meetings:detail' meeting.pk %}" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>
+{% endblock %}

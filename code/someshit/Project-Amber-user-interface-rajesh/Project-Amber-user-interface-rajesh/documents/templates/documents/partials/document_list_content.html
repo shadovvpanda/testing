@@ -1,0 +1,29 @@
+<h1 class="text-xl font-bold text-base-900 dark:text-white mb-4">Documents</h1>
+{% if categories %}
+<div class="flex flex-wrap gap-2 mb-4">
+    <a href="{% url 'documents:list' %}"
+       class="inline-flex items-center gap-2 px-4 py-2 rounded-lg font-medium text-sm transition-colors {% if not selected_category %}bg-primary/20 text-primary border border-primary/40{% else %}bg-base-200 dark:bg-slate-700 text-base-700 dark:text-slate-300 hover:bg-base-300 dark:hover:bg-slate-600{% endif %}"
+       hx-get="{% url 'documents:list' %}" hx-target="#main-content" hx-swap="innerHTML" hx-push-url="true">All</a>
+    {% for cat in categories %}
+    <a href="{% url 'documents:list' %}?category={{ cat|urlencode }}"
+       class="inline-flex items-center gap-2 px-4 py-2 rounded-lg font-medium text-sm transition-colors {% if selected_category == cat %}bg-primary/20 text-primary border border-primary/40{% else %}bg-base-200 dark:bg-slate-700 text-base-700 dark:text-slate-300 hover:bg-base-300 dark:hover:bg-slate-600{% endif %}"
+       hx-get="{% url 'documents:list' %}?category={{ cat|urlencode }}" hx-target="#main-content" hx-swap="innerHTML" hx-push-url="true">{{ cat }}</a>
+    {% endfor %}
+</div>
+{% endif %}
+<ul class="space-y-3">
+    {% for doc in documents %}
+    <li class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl p-4 shadow-soft">
+        <h2 class="text-lg font-semibold text-base-900 dark:text-white mb-1">
+            <a href="{% url 'documents:detail' doc.pk %}"
+               hx-get="{% url 'documents:detail' doc.pk %}" hx-target="#main-content" hx-swap="innerHTML" hx-push-url="true"
+               class="hover:text-primary hover:underline">{{ doc.title }}</a>
+        </h2>
+        {% if doc.category %}<span class="text-xs text-base-500 dark:text-slate-400">{{ doc.category }}</span>{% endif %}
+        <p class="text-sm text-base-600 dark:text-slate-400 mt-1">{{ doc.description|truncatewords:20 }}</p>
+        <p class="text-xs text-base-500 dark:text-slate-500 mt-2">Uploaded {{ doc.uploaded_at|date:"M d, Y" }}</p>
+    </li>
+    {% empty %}
+    <li class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl p-6 text-center text-base-500 dark:text-slate-400">No documents.</li>
+    {% endfor %}
+</ul>

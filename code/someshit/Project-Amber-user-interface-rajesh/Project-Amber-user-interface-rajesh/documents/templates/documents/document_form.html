@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}{{ title }} – Building Management{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>{{ title }}</h1>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <div class="form-group">
+            <label for="id_title">Title</label>
+            {{ form.title }}
+        </div>
+        <div class="form-group">
+            <label for="id_description">Description</label>
+            {{ form.description }}
+        </div>
+        <div class="form-group">
+            <label for="id_file">File (PDF, DOC, DOCX)</label>
+            {{ form.file }}
+            {% if not document %}{% endif %}
+            {% if form.file.errors %}<span class="error">{{ form.file.errors.0 }}</span>{% endif %}
+            {% if document and document.file %}<p class="muted">Current: {{ document.file.name }}</p>{% endif %}
+        </div>
+        <div class="form-group">
+            <label for="id_category">Category</label>
+            {{ form.category }}
+        </div>
+        <div class="form-group">
+            <label for="id_access_level">Access level</label>
+            {{ form.access_level }}
+        </div>
+        <button type="submit" class="btn">Save</button>
+        {% if document %}
+        <a href="{% url 'documents:detail' document.pk %}" class="btn btn-secondary">Cancel</a>
+        {% else %}
+        <a href="{% url 'documents:list' %}" class="btn btn-secondary">Cancel</a>
+        {% endif %}
+    </form>
+</div>
+{% endblock %}

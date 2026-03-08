@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block title %}{{ notice.title }} – Building Management{% endblock %}
+
+{% block content %}
+<div class="card">
+    {% if notice.pinned %}<span class="badge">Pinned</span>{% endif %}
+    <h1>{{ notice.title }}</h1>
+    <p class="muted">{{ notice.created_at|date:"M d, Y" }}{% if notice.author %} · {{ notice.author.get_username }}{% endif %}</p>
+    <div class="notice-body">{{ notice.body|linebreaks }}</div>
+    {% if notice.document %}
+    <p class="notice-document" style="margin-top: 1rem;">
+        <a href="{{ notice.document.url }}" class="btn btn-secondary" download>Download attached document</a>
+    </p>
+    {% endif %}
+</div>
+<p><a href="{% url 'notices:list' %}">Back to notices</a></p>
+{% endblock %}

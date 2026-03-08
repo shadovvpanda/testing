@@ -1,0 +1,16 @@
+<form method="post" action="{% url 'documents:access' document.pk %}" hx-post="{% url 'documents:access' document.pk %}" hx-swap="outerHTML" class="space-y-4">
+    {% csrf_token %}
+    <div>
+        <label for="id_access_level" class="block text-sm font-medium text-base-700 dark:text-slate-300 mb-1">Access level</label>
+        {{ form.access_level }}
+    </div>
+    <div>
+        <label for="id_allowed_users" class="block text-sm font-medium text-base-700 dark:text-slate-300 mb-1">Allowed users</label>
+        {{ form.allowed_users }}
+    </div>
+    <div>
+        <label for="id_allowed_groups" class="block text-sm font-medium text-base-700 dark:text-slate-300 mb-1">Allowed groups</label>
+        {{ form.allowed_groups }}
+    </div>
+    <button type="submit" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-primary text-white font-medium hover:bg-primary/90 transition-colors">Save</button>
+</form>

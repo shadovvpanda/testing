@@ -1,0 +1,87 @@
+<div data-poll-index="{{ index }}"
+    class="bg-gradient-to-br from-primary/5 to-primary/10 dark:from-primary/10 dark:to-primary/20 border border-primary/20 rounded-xl p-6 shadow-soft relative overflow-hidden">
+    <div class="absolute -top-6 -right-6 text-primary/10 transform rotate-12" aria-hidden="true">
+        <span class="material-symbols-outlined text-9xl">how_to_vote</span>
+    </div>
+    <div class="relative z-10">
+        <span
+            class="inline-block bg-primary text-white text-[10px] font-bold px-2 py-1 rounded-full mb-4 uppercase tracking-widest">Poll
+            of the Day</span>
+        <h3 class="text-xl font-bold text-base-900 dark:text-white mb-2">{{ poll.title }}</h3>
+        <p class="text-sm font-normal text-base-600 dark:text-slate-400 mb-5">{{ poll.description }}</p>
+        <form method="post" action="{% url 'polls:vote' poll.pk %}" aria-label="Vote in poll: {{ poll.title }}">
+            {% csrf_token %}
+            <input type="hidden" name="carousel_index" value="{{ index }}">
+            <input type="hidden" name="carousel_total" value="{{ total }}">
+            <div class="space-y-3">
+                {% for option in poll.options.all %}
+                <label class="block w-full cursor-pointer" for="opt-{{ option.pk }}">
+
+                    <!-- REAL RADIO (user_vote = option current user selected; compare by pk) -->
+                    {% if user_vote and option.pk == user_vote.pk %}
+                    <input id="opt-{{ option.pk }}" type="radio" name="option" value="{{ option.pk }}"
+                        class="sr-only peer" checked />
+                    {% else %}
+                    <input id="opt-{{ option.pk }}" type="radio" name="option" value="{{ option.pk }}"
+                        class="sr-only peer"{% if not user_vote and forloop.first %} required{% endif %} />
+                    {% endif %}
+
+                    <!-- BUTTON UI -->
+                    <div class="
+                            w-full flex items-center justify-between p-4 rounded-xl border
+                            bg-white dark:bg-slate-900
+                            border-slate-200 dark:border-slate-700
+                            transition-all
+
+                            hover:border-primary
+
+                            peer-checked:border-primary
+                            peer-checked:bg-primary/5
+                            peer-checked:[&>.unchecked]:hidden
+                            peer-checked:[&>.checked]:flex
+                            ">
+
+                        <span class="font-semibold text-base-700 dark:text-slate-300">
+                            {{ option.text }}
+                        </span>
+
+                        <span class="unchecked inline-flex text-slate-300" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/></svg></span>
+                        <span class="text-primary checked hidden items-center gap-2" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4" class="fill-current"/></svg></span>
+                    </div>
+                </label>
+                {% endfor %}
+            </div>
+            {% if not user_vote %}
+            <button type="submit" class="mt-4 w-full py-2.5 rounded-lg bg-primary text-white font-semibold text-sm hover:bg-primary/90 transition-colors flex items-center justify-center gap-2" data-poll-vote-submit>
+                <span class="material-symbols-outlined text-lg" aria-hidden="true">how_to_vote</span>
+                Vote
+            </button>
+            {% else %}
+            <p class="mt-4 text-sm text-primary font-medium flex items-center gap-2" aria-live="polite">
+                <span class="material-symbols-outlined text-lg" aria-hidden="true">check_circle</span>
+                You voted
+            </p>
+            {% endif %}
+        </form>
+        <p class="mt-4 text-xs text-base-500 font-medium">{{ poll.votes.count }} residents have voted •
+            {{ remaining_days }} days left</p>
+
+        <!-- Controls -->
+        <div class="pt-2 flex justify-between gap-4 mt-2 text-xs font-semibold text-primary" role="navigation" aria-label="Poll carousel">
+            {% if index > 0 %}
+            <button type="button" hx-get="{% url 'core:poll_carousel' %}?index={{ index|add:-1 }}" hx-target="#poll-carousel" hx-swap="innerHTML" class="hover:underline">
+                ← Prev
+            </button>
+            {% else %}
+            <span class="text-base-400 cursor-default">← Prev</span>
+            {% endif %}
+            {% if index < total|add:-1 %}
+            <button type="button" hx-get="{% url 'core:poll_carousel' %}?index={{ index|add:1 }}" hx-target="#poll-carousel" hx-swap="innerHTML" class="hover:underline">
+                Next →
+            </button>
+            {% else %}
+            <span class="text-base-400 cursor-default">Next →</span>
+            {% endif %}
+        </div>
+    </div>
+</div>

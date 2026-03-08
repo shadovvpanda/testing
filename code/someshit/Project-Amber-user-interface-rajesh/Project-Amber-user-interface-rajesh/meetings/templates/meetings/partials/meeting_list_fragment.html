@@ -1,0 +1,40 @@
+<div class="glass-card rounded-xl p-1.5 flex gap-1 shadow-sm mb-6" role="tablist" aria-label="Meeting filters">
+    <a href="?filter=upcoming"
+       role="tab"
+       aria-selected="{% if active_tab == 'upcoming' %}true{% else %}false{% endif %}"
+       class="flex-1 py-2.5 px-4 rounded-lg text-sm font-bold transition-all text-center
+              {% if active_tab == 'upcoming' %}bg-white dark:bg-slate-800 text-primary shadow-sm{% else %}text-slate-500 dark:text-slate-400 hover:bg-white/50 dark:hover:bg-slate-800/50{% endif %}"
+       hx-get="{% url 'meetings:list' %}?filter=upcoming"
+       hx-target="#meetings-content"
+       hx-swap="innerHTML"
+       hx-push-url="true">
+        Upcoming Meetings
+    </a>
+    <a href="?filter=completed"
+       role="tab"
+       aria-selected="{% if active_tab == 'completed' %}true{% else %}false{% endif %}"
+       class="flex-1 py-2.5 px-4 rounded-lg text-sm font-bold transition-all text-center
+              {% if active_tab == 'completed' %}bg-white dark:bg-slate-800 text-primary shadow-sm{% else %}text-slate-500 dark:text-slate-400 hover:bg-white/50 dark:hover:bg-slate-800/50{% endif %}"
+       hx-get="{% url 'meetings:list' %}?filter=completed"
+       hx-target="#meetings-content"
+       hx-swap="innerHTML"
+       hx-push-url="true">
+        Completed Meetings
+    </a>
+</div>
+
+<div class="flex flex-col gap-6">
+    {% if active_tab == 'upcoming' %}
+        {% for meeting in upcoming_meetings %}
+            {% include "meetings/partials/meeting_list_card.html" %}
+        {% empty %}
+            <p class="text-base-600 dark:text-base-400">No upcoming meetings.</p>
+        {% endfor %}
+    {% else %}
+        {% for meeting in past_meetings %}
+            {% include "meetings/partials/meeting_list_card.html" %}
+        {% empty %}
+            <p class="text-base-600 dark:text-base-400">No completed meetings.</p>
+        {% endfor %}
+    {% endif %}
+</div>

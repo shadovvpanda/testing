@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}Delete poll – Building Management{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>Delete poll</h1>
+    <p>Are you sure you want to delete "{{ poll.title }}"?</p>
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn">Delete</button>
+        <a href="{% url 'polls:detail' poll.pk %}" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>
+{% endblock %}

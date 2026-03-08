@@ -1,0 +1,24 @@
+<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl p-6 shadow-soft">
+    <h1 class="text-xl font-bold text-base-900 dark:text-white mb-2">{{ document.title }}</h1>
+    {% if document.category %}<p class="text-sm text-base-500 dark:text-slate-400 mb-2">{{ document.category }}</p>{% endif %}
+    {% if document.description %}<div class="text-base-700 dark:text-slate-300 mb-4 prose dark:prose-invert max-w-none">{{ document.description|linebreaks }}</div>{% endif %}
+    <p class="mb-4">
+        <a href="{% url 'documents:download' document.pk %}" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-primary text-white font-medium hover:bg-primary/90 transition-colors">
+            <span class="material-symbols-outlined text-lg">download</span>
+            Download
+        </a>
+    </p>
+    <p class="text-sm text-base-500 dark:text-slate-400">Uploaded {{ document.uploaded_at|date:"M d, Y" }}{% if document.uploaded_by %} by {{ document.uploaded_by.get_username }}{% endif %}</p>
+    <p class="text-sm text-base-500 dark:text-slate-400">Access: {{ document.get_access_level_display }}</p>
+    {% if user.is_staff %}
+    <div class="mt-4 pt-4 border-t border-slate-200 dark:border-slate-700 flex flex-wrap gap-2">
+        <a href="{% url 'documents:edit' document.pk %}" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-base-200 dark:bg-slate-700 text-base-700 dark:text-slate-300 text-sm font-medium hover:bg-base-300 dark:hover:bg-slate-600 transition-colors">Edit</a>
+        <a href="{% url 'documents:access' document.pk %}" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-base-200 dark:bg-slate-700 text-base-700 dark:text-slate-300 text-sm font-medium hover:bg-base-300 dark:hover:bg-slate-600 transition-colors">Manage access</a>
+        <a href="{% url 'documents:delete' document.pk %}" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-red-600 dark:text-red-400 text-sm font-medium hover:underline">Delete</a>
+    </div>
+    {% endif %}
+</div>
+<p class="mt-4">
+    <a href="{% url 'documents:list' %}" class="text-primary font-medium hover:underline"
+       hx-get="{% url 'documents:list' %}" hx-target="#main-content" hx-swap="innerHTML" hx-push-url="true">← Back to documents</a>
+</p>

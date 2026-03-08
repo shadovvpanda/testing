@@ -1,0 +1,12 @@
+<h1 class="text-xl font-bold text-base-900 dark:text-white mb-4">Forum</h1>
+<ul class="topic-list">
+    {% for topic in topics %}
+    <li class="card">
+        <h2><a href="{% url 'forum:thread_list' topic.slug %}">{{ topic.name }}</a></h2>
+        {% if topic.description %}<p>{{ topic.description|truncatewords:30 }}</p>{% endif %}
+        <p class="muted">{{ topic.threads.count }} thread{{ topic.threads.count|pluralize }}</p>
+    </li>
+    {% empty %}
+    <p>No topics yet.</p>
+    {% endfor %}
+</ul>

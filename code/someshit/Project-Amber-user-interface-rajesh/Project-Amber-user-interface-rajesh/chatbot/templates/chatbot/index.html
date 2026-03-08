@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block title %}Chatbot – Building Management{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>Building Q&A</h1>
+    <p>Ask a question about the building, renovation, or FAQs. Answers are based on notices and FAQ.</p>
+    <form method="post" action="{% url 'chatbot:ask' %}" id="chatbot-form"
+          hx-post="{% url 'chatbot:ask' %}" hx-target="#chatbot-answer" hx-swap="innerHTML">
+        {% csrf_token %}
+        <div class="form-group">
+            <label for="id_q">Your question</label>
+            <input type="text" name="q" id="id_q" value="{{ query|default:'' }}" placeholder="e.g. When does the renovation start?" style="max-width: 100%;">
+        </div>
+        <button type="submit" class="btn">Ask</button>
+    </form>
+    <div id="chatbot-answer">
+        {% if message %}
+        <p class="muted">{{ message }}</p>
+        {% if results %}
+        <ul>
+            {% for r in results %}
+            <li class="card">
+                <strong>{{ r.source }}</strong>
+                <div>{{ r.text|linebreaks }}</div>
+            </li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

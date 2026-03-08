@@ -1,0 +1,89 @@
+<aside class="hidden md:flex md:col-span-3 flex-col gap-4 h-fit sticky top-[100px]">
+
+  <div class="bg-white dark:bg-slate-900 rounded-xl p-4 shadow-sm">
+    <div class="flex flex-col mb-6">
+      <h1 class="text-base-900 dark:text-white text-lg font-bold">
+        Welcome, {{ user.get_username }}
+      </h1>
+      <p class="text-base-500 dark:text-slate-400 text-sm">
+        Block B, Unit 402
+      </p>
+    </div>
+    <nav class="flex flex-col gap-1">
+      <a href="{% url 'core:dashboard' %}"
+              hx-get="{% url 'core:dashboard' %}" hx-target="#main-content" hx-swap="innerHTML" hx-push-url="true"
+              class="flex items-center gap-3 px-3 py-3 rounded-lg transition-colors
+              {% if request.resolver_match.url_name == 'dashboard' %}
+                bg-primary/10 text-primary font-semibold
+              {% else %}
+                text-base-900 dark:text-white hover:bg-slate-100 dark:hover:bg-slate-800
+              {% endif %}
+            ">
+        <span class="
+              {% if request.resolver_match.url_name == 'dashboard' %}
+                material-symbols-outlined is-filled
+              {% else %}
+                material-symbols-outlined
+              {% endif %}">home</span>
+        <p class="text-sm">Home Feed</p>
+      </a>
+      <a href="{% url 'meetings:list' %}" class="flex items-center gap-3 px-3 py-3 rounded-lg transition-colors
+              {% if request.resolver_match.url_name == 'list' and request.resolver_match.app_name == 'meetings' %}
+                bg-primary/10 text-primary font-semibold
+              {% else %}
+                text-base-900 dark:text-white hover:bg-slate-100 dark:hover:bg-slate-800
+              {% endif %}
+            ">
+        <span class="
+              {% if request.resolver_match.app_name == 'meetings' %}
+                material-symbols-outlined is-filled
+              {% else %}
+                material-symbols-outlined
+              {% endif %}">groups</span>
+        <p class="text-sm">Meetings</p>
+      </a>
+      <a href="{% url 'faq:list' %}" class="flex items-center gap-3 px-3 py-3 rounded-lg transition-colors
+              {% if request.resolver_match.app_name == 'faq' %}
+                bg-primary/10 text-primary font-semibold
+              {% else %}
+                text-base-900 dark:text-white hover:bg-slate-100 dark:hover:bg-slate-800
+              {% endif %}
+            ">
+        <span class="
+              {% if request.resolver_match.app_name == 'faq' %}
+                material-symbols-outlined is-filled
+              {% else %}
+                material-symbols-outlined
+              {% endif %}">quiz</span>
+        <p class="text-sm">FAQ</p>
+      </a>
+      <a class="flex items-center gap-3 px-3 py-3 rounded-lg text-base-900 dark:text-white hover:bg-white/50 dark:hover:bg-slate-800 transition-colors"
+        href="#">
+        <span class="
+              {% if request.resolver_match.app_name == 'support' %}
+                material-symbols-outlined is-filled
+              {% else %}
+                material-symbols-outlined
+              {% endif %}">contact_support</span>
+        <p class="text-sm">Contact Admin</p>
+      </a>
+    </nav>
+  </div>
+  <!-- Society Stats Card -->
+  <div class="bg-white dark:bg-slate-900 rounded-xl p-4 shadow-sm border border-green-100 dark:border-green-900/30">
+    <h3 class="text-sm font-bold text-green-700 dark:text-green-400 mb-3 flex items-center gap-2">
+      <span class="material-symbols-outlined text-lg">eco</span>
+      Redevelopment Progress
+    </h3>
+    <div class="space-y-3">
+      <div class="flex justify-between items-center text-xs gap-3">
+        <div class="w-full bg-slate-100 dark:bg-slate-800 rounded-full h-1.5">
+          <div class="bg-green-500 h-1.5 rounded-full" style="width: 82%"></div>
+        </div>
+        <span class="font-bold text-slate-700 dark:text-white">82%</span>
+      </div>
+
+    </div>
+  </div>
+
+</aside>

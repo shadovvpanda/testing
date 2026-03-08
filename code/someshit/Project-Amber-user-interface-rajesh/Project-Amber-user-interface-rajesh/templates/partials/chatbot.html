@@ -1,0 +1,181 @@
+<!-- CHATBOT WIDGET -->
+<div id="chatbot-root" class="fixed bottom-6 right-6 z-[9999] flex flex-col items-end gap-3">
+
+    <!-- Chat Window -->
+    <div id="chatWindow"
+        class="hidden w-80 sm:w-96 h-[480px] bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700 flex flex-col overflow-hidden">
+
+        <!-- Header -->
+        <div class="bg-primary text-white px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined">smart_toy</span>
+                <span class="font-semibold">Society Assistant</span>
+            </div>
+            <button id="closeChat" type="button" class="hover:opacity-80">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+        </div>
+
+        <!-- Messages -->
+        <div id="chatMessages" class="flex-1 overflow-y-auto p-4 space-y-3 text-sm">
+            <div class="bg-slate-100 dark:bg-slate-800 p-3 rounded-xl w-fit max-w-[80%] leading-relaxed">
+                👋 Hi! How can I help you today?
+            </div>
+        </div>
+
+        <!-- Input -->
+        <div class="border-t border-slate-200 dark:border-slate-700 p-3">
+            <form id="chatForm" class="flex gap-2">
+                {% csrf_token %}
+                <input id="chatInput"
+                    type="text"
+                    placeholder="Type a message..."
+                    class="flex-1 px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-primary text-sm" />
+
+                <button type="submit"
+                    class="bg-primary text-white px-4 rounded-lg hover:bg-primary/90">
+                    Send
+                </button>
+            </form>
+        </div>
+
+    </div>
+
+    <!-- Floating Button -->
+    <button id="chatToggle"
+        type="button"
+        class="h-14 w-14 rounded-full bg-primary text-white shadow-xl hover:scale-105 active:scale-95 transition flex items-center justify-center">
+        <span class="material-symbols-outlined text-2xl">chat</span>
+    </button>
+
+</div>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const toggleBtn = document.getElementById("chatToggle");
+    const chatWindow = document.getElementById("chatWindow");
+    const closeBtn = document.getElementById("closeChat");
+    const form = document.getElementById("chatForm");
+    const input = document.getElementById("chatInput");
+    const messages = document.getElementById("chatMessages");
+
+    // -------------------
+    // OPEN / CLOSE CHAT
+    // -------------------
+    toggleBtn.addEventListener("click", function () {
+        chatWindow.classList.toggle("hidden");
+    });
+
+    closeBtn.addEventListener("click", function () {
+        chatWindow.classList.add("hidden");
+    });
+
+    document.addEventListener("click", function (e) {
+        const root = document.getElementById("chatbot-root");
+        if (!root.contains(e.target)) {
+            chatWindow.classList.add("hidden");
+        }
+    });
+
+    // -------------------
+    // HELPER FUNCTIONS
+    // -------------------
+
+    function scrollToBottom() {
+        messages.scrollTop = messages.scrollHeight;
+    }
+
+    function createUserBubble(text) {
+        const bubble = document.createElement("div");
+        bubble.className = "bg-primary text-white p-3 rounded-xl ml-auto w-fit max-w-[80%] break-words";
+        bubble.textContent = text; // Safe injection
+        return bubble;
+    }
+
+    function createBotBubble(htmlContent) {
+        const bubble = document.createElement("div");
+        bubble.className = "bg-slate-100 dark:bg-slate-800 p-3 rounded-xl w-fit max-w-[80%] leading-relaxed break-words";
+        bubble.innerHTML = htmlContent; // Controlled rendering
+        return bubble;
+    }
+
+    function showTypingIndicator() {
+        const typing = document.createElement("div");
+        typing.id = "typing-indicator";
+        typing.className = "bg-slate-100 dark:bg-slate-800 p-3 rounded-xl w-fit max-w-[80%] italic opacity-70";
+        typing.textContent = "Assistant is typing...";
+        messages.appendChild(typing);
+        scrollToBottom();
+    }
+
+    function removeTypingIndicator() {
+        const typing = document.getElementById("typing-indicator");
+        if (typing) typing.remove();
+    }
+
+    function formatReply(text) {
+
+        if (text === "OUT_OF_SCOPE") {
+            return "This information is not available in the official FAQ.";
+        }
+
+        // Convert line breaks
+        text = text.replace(/\n/g, "<br>");
+
+        return text;
+    }
+
+    // -------------------
+    // SEND MESSAGE
+    // -------------------
+    form.addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        const msg = input.value.trim();
+        if (!msg) return;
+
+        // Show user message safely
+        messages.appendChild(createUserBubble(msg));
+        input.value = "";
+        scrollToBottom();
+
+        showTypingIndicator();
+
+        const csrfToken = document.querySelector('[name=csrfmiddlewaretoken]').value;
+
+        fetch("{% url 'faq:chatbot_api' %}", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/x-www-form-urlencoded",
+                "X-CSRFToken": csrfToken
+            },
+            body: new URLSearchParams({
+                message: msg
+            })
+        })
+        .then(response => response.json())
+        .then(data => {
+
+            removeTypingIndicator();
+
+            const formattedReply = formatReply(data.reply);
+            messages.appendChild(createBotBubble(formattedReply));
+
+            scrollToBottom();
+        })
+        .catch(error => {
+
+            removeTypingIndicator();
+
+            messages.appendChild(
+                createBotBubble("Something went wrong. Please try again.")
+            );
+
+            scrollToBottom();
+        });
+    });
+
+});
+</script>

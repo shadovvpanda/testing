@@ -1,0 +1,220 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title id="page-title">{% block title %}Sunrise Society{% endblock %}</title>
+  <script src="https://unpkg.com/htmx.org@1.9.10"
+    integrity="sha384-D1Kt99CQMDuVetoL1lrYwg5t+9QdHe7NLX/SoJYkXDFfX37iInKRy5xLSi8nO7UC"
+    crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="{% static 'css/palette.css' %}">
+  <link rel="stylesheet" href="{% static 'css/base.css' %}">
+
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700&amp;display=swap"
+    rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+    rel="stylesheet" />
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            primary: {
+              DEFAULT: "var(--color-primary-500)",
+              50: "var(--color-primary-50)",
+              100: "var(--color-primary-100)",
+              200: "var(--color-primary-200)",
+              300: "var(--color-primary-300)",
+              400: "var(--color-primary-400)",
+              500: "var(--color-primary-500)",
+              600: "var(--color-primary-600)",
+              700: "var(--color-primary-700)",
+              800: "var(--color-primary-800)",
+              900: "var(--color-primary-900)",
+              950: "var(--color-primary-950)",
+            },
+            base: {
+              50: "var(--color-base-50)",
+              100: "var(--color-base-100)",
+              200: "var(--color-base-200)",
+              300: "var(--color-base-300)",
+              400: "var(--color-base-400)",
+              500: "var(--color-base-500)",
+              600: "var(--color-base-600)",
+              700: "var(--color-base-700)",
+              800: "var(--color-base-800)",
+              900: "var(--color-base-900)",
+              950: "var(--color-base-950)",
+            },
+            "background-light": "var(--color-base-50)",
+            "background-dark": "var(--color-base-950)",
+          },
+          fontFamily: {
+            display: ["Work Sans"],
+          },
+          borderRadius: {
+            DEFAULT: "0.25rem",
+            lg: "0.5rem",
+            xl: "0.75rem",
+            full: "9999px",
+          },
+          boxShadow: {
+            soft: "0 2px 15px -3px rgba(0, 0, 0, 0.07), 0 10px 20px -2px rgba(0, 0, 0, 0.04)",
+          },
+        },
+      },
+    };
+  </script>
+  <style type="text/tailwindcss">
+    html {
+        scrollbar-gutter: stable;
+      }
+    body {
+        font-family: "Work Sans", sans-serif;
+        background: linear-gradient(
+          135deg,
+          var(--color-base-50) 0%,
+          var(--color-primary-50) 50%,
+          var(--color-base-100) 100%
+        );
+      }
+      .dark body {
+        background: linear-gradient(135deg, var(--color-base-950) 0%, var(--color-base-900) 100%);
+      }
+      .material-symbols-outlined {
+        font-variation-settings:
+          "FILL" 0,
+          "wght" 400,
+          "GRAD" 0,
+          "opsz" 24;
+      }
+      .material-symbols-outlined.is-filled {
+        font-variation-settings:
+          "FILL" 1,
+          "wght" 400,
+          "GRAD" 0,
+          "opsz" 24;
+      }
+      .glass-card {
+        background: rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+      }
+      .dark .glass-card {
+        background: rgba(15, 23, 42, 0.7);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      
+      details > summary::-webkit-details-marker {
+        display: none;
+      }
+    </style>
+</head>
+
+<body>
+  {% include "partials/top_navbar.html" %}
+  <main class="flex flex-1 justify-center py-8 px-4 lg:px-10">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-8 max-w-[1280px] w-full">
+      {% if user.is_authenticated %}
+      {% include "partials/left_sidebar.html" %}
+      {% endif %}
+      <!--Content-->
+      <div id="main-content"
+        class="{% if not user.is_authenticated %} md:col-span-12 items-center {% else %} md:col-span-6 {% endif %} flex flex-col gap-6 ">
+        {% block content %}{% endblock %}
+      </div>
+      {% if user.is_authenticated %}
+      {% include "partials/right_sidebar.html" %}
+      {% endif %}
+    </div>
+    {% include "partials/chatbot.html" %}
+  </main>
+
+  <script>
+    document.addEventListener("click", function (event) {
+      const btn = document.getElementById("profileBtn");
+      const menu = document.getElementById("profileMenu");
+      if (!btn || !menu) return;
+      if (btn.contains(event.target)) {
+        menu.classList.toggle("hidden");
+      } else {
+        menu.classList.add("hidden");
+      }
+    });
+    function getCookie(name) {
+      let cookieValue = null;
+      if (document.cookie && document.cookie !== "") {
+        const parts = document.cookie.split(";");
+        for (let i = 0; i < parts.length; i++) {
+          const part = parts[i].trim();
+          if (part.indexOf(name + "=") === 0) {
+            cookieValue = decodeURIComponent(part.substring((name + "=").length));
+            break;
+          }
+        }
+      }
+      return cookieValue;
+    }
+    document.body.addEventListener("htmx:configRequest", function (ev) {
+      const token = getCookie("csrftoken");
+      if (token) ev.detail.headers["X-CSRFToken"] = token;
+    });
+    document.body.addEventListener("htmx:afterSwap", function (ev) {
+      var target = ev.detail.target;
+      if (target.id === "poll-carousel" && target.innerHTML) {
+        var el = target.querySelector("[data-poll-index]");
+        if (el) sessionStorage.setItem("pollCarouselIndex", el.getAttribute("data-poll-index"));
+      }
+      if (target.id === "main-content" && typeof htmx !== "undefined") {
+        var wrap = target.querySelector("[data-poll-carousel-url]");
+        if (wrap) {
+          var baseUrl = wrap.getAttribute("data-poll-carousel-url");
+          var index = sessionStorage.getItem("pollCarouselIndex") || "0";
+          htmx.ajax("GET", baseUrl + "?index=" + index, { target: "#poll-carousel", swap: "innerHTML" });
+        }
+      }
+    });
+    // #region agent log
+    document.addEventListener("submit", function (ev) {
+      if (ev.target && ev.target.matches && ev.target.matches("form[action*=\"vote\"]")) {
+        fetch("http://127.0.0.1:7243/ingest/a528bfa3-40b4-4691-ae18-b478541860f1", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ location: "base.html", message: "Form submit fired (client)", data: { action: ev.target.action }, timestamp: Date.now(), hypothesisId: "client_submit" }) }).catch(function () {});
+      }
+    }, true);
+    document.body.addEventListener("htmx:beforeRequest", function (ev) {
+      if (ev.detail.pathInfo.requestPath && ev.detail.pathInfo.requestPath.indexOf("vote") !== -1) {
+        fetch("http://127.0.0.1:7243/ingest/a528bfa3-40b4-4691-ae18-b478541860f1", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ location: "base.html", message: "HTMX beforeRequest (vote)", data: { path: ev.detail.pathInfo.requestPath }, timestamp: Date.now(), hypothesisId: "htmx_send" }) }).catch(function () {});
+      }
+    });
+    // #endregion
+    document.addEventListener("click", function (ev) {
+      var btn = ev.target.closest && ev.target.closest("[data-poll-vote-submit]");
+      if (!btn) return;
+      ev.preventDefault();
+      ev.stopPropagation();
+      var form = btn.closest("form");
+      if (!form || !form.action || form.action.indexOf("vote") === -1) return;
+      var checked = form.querySelector('input[name="option"]:checked');
+      if (!checked) {
+        form.reportValidity();
+        return;
+      }
+      var optVal = checked.value;
+      var radios = form.querySelectorAll('input[name="option"]');
+      for (var i = 0; i < radios.length; i++) radios[i].removeAttribute("name");
+      var hidden = document.createElement("input");
+      hidden.type = "hidden";
+      hidden.name = "option";
+      hidden.value = optVal;
+      form.appendChild(hidden);
+      form.submit();
+    }, true);
+  </script>
+</body>
+
+</html>

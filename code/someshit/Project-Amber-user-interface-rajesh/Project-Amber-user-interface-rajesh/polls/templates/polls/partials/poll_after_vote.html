@@ -1,0 +1,5 @@
+<div id="poll-vote">
+    <h2>Results</h2>
+    {% include "polls/partials/poll_results.html" with poll=poll %}
+    <p class="muted">You voted for: {{ user_vote.text }}</p>
+</div>

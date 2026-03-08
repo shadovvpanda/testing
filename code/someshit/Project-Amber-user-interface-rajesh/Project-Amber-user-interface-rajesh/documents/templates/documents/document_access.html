@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block title %}Manage access – {{ document.title }} – Sunrise Society{% endblock %}
+
+{% block content %}
+<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl p-6 shadow-soft">
+    <h1 class="text-xl font-bold text-base-900 dark:text-white mb-4">Manage access: {{ document.title }}</h1>
+    {% include "documents/partials/access_form.html" %}
+    <p class="mt-4"><a href="{% url 'documents:detail' document.pk %}" class="text-base-600 dark:text-slate-400 hover:text-primary">Cancel</a></p>
+</div>
+<p class="mt-4"><a href="{% url 'documents:detail' document.pk %}" class="text-primary font-medium hover:underline">← Back to document</a></p>
+{% endblock %}

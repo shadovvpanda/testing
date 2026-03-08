@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block title %}Ask a question – Building Management{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>Ask a question</h1>
+    <p class="muted">Submit a question and an admin will review and respond.</p>
+    <form method="post">
+        {% csrf_token %}
+        <div class="form-group">
+            <label for="id_question">Your question</label>
+            {{ form.question }}
+            {% if form.question.errors %}<span class="error">{{ form.question.errors.0 }}</span>{% endif %}
+        </div>
+        <button type="submit" class="btn">Submit</button>
+    </form>
+</div>
+{% endblock %}

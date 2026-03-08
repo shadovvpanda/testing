@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}Polls – Sunrise Society{% endblock %}
+
+{% block content %}
+<h1>Polls</h1>
+{% if scheduled_polls %}
+<h2>Coming up</h2>
+{% for poll in scheduled_polls %}
+<div class="card">
+    <h2><a href="{% url 'polls:detail' poll.pk %}">{{ poll.title }}</a></h2>
+    <p class="muted">Opens {{ poll.start_at|date:"M d, Y H:i" }}</p>
+    <p>{{ poll.description|truncatewords:20 }}</p>
+</div>
+{% endfor %}
+{% endif %}
+<h2>Active polls</h2>
+{% for poll in active_polls %}
+<div class="card">
+    <h2><a href="{% url 'polls:detail' poll.pk %}">{{ poll.title }}</a></h2>
+    <p class="muted">Closes {{ poll.end_at|date:"M d, Y H:i" }}</p>
+    <p>{{ poll.description|truncatewords:20 }}</p>
+</div>
+{% empty %}
+<p>No active polls.</p>
+{% endfor %}
+<h2>Past polls</h2>
+{% for poll in past_polls %}
+<div class="card">
+    <h2><a href="{% url 'polls:detail' poll.pk %}">{{ poll.title }}</a></h2>
+    <p class="muted">Ended {{ poll.end_at|date:"M d, Y" }}</p>
+</div>
+{% empty %}
+<p>No past polls.</p>
+{% endfor %}
+{% endblock %}

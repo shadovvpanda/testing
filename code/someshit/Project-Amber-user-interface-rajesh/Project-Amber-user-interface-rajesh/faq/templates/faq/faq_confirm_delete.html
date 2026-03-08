@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}Delete FAQ – Sunrise Society{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>Delete FAQ</h1>
+    <p>Are you sure you want to delete "{{ faq.question }}"?</p>
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn">Delete</button>
+        <a href="{% url 'faq:detail' faq.pk %}" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>
+{% endblock %}

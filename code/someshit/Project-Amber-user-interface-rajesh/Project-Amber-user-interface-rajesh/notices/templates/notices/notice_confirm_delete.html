@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}Delete notice – Building Management{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>Delete notice</h1>
+    <p>Are you sure you want to delete "{{ notice.title }}"?</p>
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn">Delete</button>
+        <a href="{% url 'notices:detail' notice.pk %}" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>
+{% endblock %}
